@@ -27,6 +27,7 @@ h2 { font-size: 1.8rem; }
 .hero-text { max-width: 720px; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 .hero p { font-size: 1.15rem; color: var(--muted); }
+.hero p.region { font-size: 1rem; font-weight: 600; color: var(--green-dark); }
 .cta { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
 .btn { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; border: 2px solid var(--green); color: var(--green); text-decoration: none; font-weight: 600; }
 .btn.primary { background: var(--green); color: #fff; }

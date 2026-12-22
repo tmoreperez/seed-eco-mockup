@@ -1,6 +1,6 @@
 # Seed.eco (concept mock-up)
 
-A simple static mock-up of **Seed.eco**, a marketplace for native seed ranked by how well each seed lot's origin climate matches a planting site's *future* climate.
+A simple static mock-up of **Seed.eco**, a Pacific Northwest (BC, WA, OR, ID, MT, CA) marketplace for native seed ranked by how well each seed lot's origin climate matches a planting site's *future* climate.
 
 **This is a demo.** The listings are examples: species and localities are real, but prices and sellers are not. The map ranks by geographic distance as a stand-in for climate distance.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seed.eco: Native seed matched to tomorrow's climate</title>
-  <meta name="description" content="Concept mock-up of Seed.eco, a marketplace for native seed ranked by how well its origin climate matches your planting site's future climate.">
+  <meta name="description" content="Concept mock-up of Seed.eco, a Pacific Northwest marketplace for native seed ranked by how well its origin climate matches your planting site's future climate.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,6 +25,7 @@
     <div class="hero-text">
       <h1>Native seed,<br>matched to tomorrow's climate.</h1>
       <p>Plants are adapted to the climate where their seed was collected. But the climate at your site is changing. Seed.eco ranks native seed by how well its origin climate matches your planting site's <em>future</em> climate.</p>
+      <p class="region">Serving the Pacific Northwest: British Columbia, Washington, Oregon, Idaho, Montana and California.</p>
       <div class="cta">
         <a class="btn primary" href="#demo">Find seed for my site</a>
         <a class="btn" href="#sellers">Sell my seed</a>
@@ -55,6 +56,7 @@
 
   <section id="demo" class="section demo">
     <h2>Try the map</h2>
+    <p>Click anywhere in the Pacific Northwest (BC, WA, OR, ID, MT, CA) to set a planting site.</p>
     <p class="note"><strong>Demo:</strong> this mock-up ranks example listings by <em>geographic distance</em> as a stand-in. The real tool will use climate distance across 9 climate variables and future scenarios.</p>
     <div class="demo-grid">
       <div class="controls">
@@ -67,7 +69,7 @@
         <label>Scenario
           <select disabled><option>SSP2-4.5 (moderate), coming soon</option></select>
         </label>
-        <p class="hint" id="hint">Click the map to set your planting site.</p>
+        <p class="hint" id="hint">Click the map to set your planting site (BC, WA, OR, ID, MT or CA).</p>
         <div id="results" class="results"></div>
       </div>
       <div id="map" class="map" role="application" aria-label="Map: click to set a planting site"></div>
@@ -85,7 +87,7 @@
 
   <section id="science" class="section science">
     <h2>The science</h2>
-    <p>Matching follows the method of <strong>Zone Matcher</strong> (Shalev et al., <em>Ecosphere</em> 2026, doi:10.1002/ecs2.70570). It uses a climate distance over nine normalized variables, scaled by a transfer limit. Climate data come from <strong>ClimateNA</strong> (Wang et al. 2016) via the open-source <strong>climr</strong> package. Nationwide transfer limits are in development, and results outside the Pacific Northwest will be labeled provisional until they're calibrated.</p>
+    <p>Matching follows the method of <strong>Zone Matcher</strong> (Shalev et al., <em>Ecosphere</em> 2026, doi:10.1002/ecs2.70570). It uses a climate distance over nine normalized variables, scaled by a transfer limit. Climate data come from <strong>ClimateNA</strong> (Wang et al. 2016) via the open-source <strong>climr</strong> package. Zone Matcher was developed and calibrated for the Pacific Northwest, and Seed.eco covers that same region: British Columbia, Washington, Oregon, Idaho, Montana and California.</p>
   </section>
 
   <footer class="footer">

@@ -17,11 +17,43 @@ const LOTS = [
   { common: "Blue wildrye", sci: "Elymus glaucus", form: "Grass", place: "near Corvallis, OR", lat: 44.5646, lon: -123.2620, price: 9 },
   { common: "Idaho fescue", sci: "Festuca idahoensis", form: "Grass", place: "near Ellensburg, WA", lat: 46.9965, lon: -120.5478, price: 10 },
   { common: "Big sagebrush", sci: "Artemisia tridentata", form: "Shrub", place: "near Burns, OR", lat: 43.5863, lon: -119.0541, price: 14 },
-  { common: "Little bluestem", sci: "Schizachyrium scoparium", form: "Grass", place: "near Manhattan, KS", lat: 39.1836, lon: -96.5717, price: 8 },
-  { common: "Purple prairie clover", sci: "Dalea purpurea", form: "Herb", place: "near Ames, IA", lat: 42.0308, lon: -93.6319, price: 11 },
+  { common: "Bluebunch wheatgrass", sci: "Pseudoroegneria spicata", form: "Grass", place: "near Lewiston, ID", lat: 46.4165, lon: -117.0177, price: 9 },
+  { common: "Western larch", sci: "Larix occidentalis", form: "Tree", place: "near Sandpoint, ID", lat: 48.2766, lon: -116.5535, price: 25 },
+  { common: "Rough fescue", sci: "Festuca campestris", form: "Grass", place: "near Missoula, MT", lat: 46.8721, lon: -113.9940, price: 11 },
+  { common: "Lodgepole pine", sci: "Pinus contorta", form: "Tree", place: "near Kalispell, MT", lat: 48.1920, lon: -114.3168, price: 20 },
+  { common: "Lodgepole pine", sci: "Pinus contorta", form: "Tree", place: "near Prince George, BC", lat: 53.9171, lon: -122.7497, price: 20 },
+  { common: "Oregon white oak", sci: "Quercus garryana", form: "Tree", place: "near Victoria, BC", lat: 48.4284, lon: -123.3656, price: 18 },
+  { common: "Douglas-fir", sci: "Pseudotsuga menziesii", form: "Tree", place: "near Kamloops, BC", lat: 50.6745, lon: -120.3273, price: 24 },
+  { common: "Valley oak", sci: "Quercus lobata", form: "Tree", place: "near Chico, CA", lat: 39.7285, lon: -121.8375, price: 19 },
+  { common: "Coast redwood", sci: "Sequoia sempervirens", form: "Tree", place: "near Arcata, CA", lat: 40.8665, lon: -124.0828, price: 28 },
+  { common: "Ponderosa pine", sci: "Pinus ponderosa", form: "Tree", place: "near Mount Shasta, CA", lat: 41.3099, lon: -122.3106, price: 22 },
+  { common: "California poppy", sci: "Eschscholzia californica", form: "Herb", place: "near Davis, CA", lat: 38.5449, lon: -121.7405, price: 8 },
+  { common: "Purple needlegrass", sci: "Stipa pulchra", form: "Grass", place: "near Davis, CA", lat: 38.5449, lon: -121.7405, price: 10 },
 ];
 
-const map = L.map("map", { scrollWheelZoom: false }).setView([44.5, -118], 5);
+// Rough outline of the service region (BC, WA, OR, ID, MT, CA), [lat, lon].
+// Approximate borders; used only to accept or reject map clicks in this demo.
+const REGION = [
+  [60.0, -139.05], [60.0, -120.0], [53.8, -120.0], [49.0, -114.07], [49.0, -104.05],
+  [45.0, -104.05], [45.0, -111.05], [42.0, -111.05], [42.0, -120.0], [39.0, -120.0],
+  [35.0, -114.63], [32.72, -114.72], [32.53, -117.12], [32.0, -119.5], [40.0, -127.0],
+  [48.3, -126.5], [54.0, -133.5], [54.7, -130.0], [57.0, -133.0], [59.7, -135.5], [59.2, -137.5],
+];
+function inRegion(lat, lon) {
+  let inside = false;
+  for (let i = 0, j = REGION.length - 1; i < REGION.length; j = i++) {
+    const [yi, xi] = REGION[i], [yj, xj] = REGION[j];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+const map = L.map("map", {
+  scrollWheelZoom: false,
+  minZoom: 4,
+  maxBounds: [[30.5, -142], [61.5, -100]],
+  maxBoundsViscosity: 1.0,
+}).fitBounds([[32.5, -139], [60, -104]]);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 18,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -85,6 +117,10 @@ function render() {
 }
 
 map.on("click", e => {
+  if (!inRegion(e.latlng.lat, e.latlng.lng)) {
+    hint.textContent = "Seed.eco covers BC, WA, OR, ID, MT and CA. Click a site inside that region.";
+    return;
+  }
   site = { lat: e.latlng.lat, lon: e.latlng.lng };
   if (siteMarker) siteMarker.remove();
   if (circle) circle.remove();
