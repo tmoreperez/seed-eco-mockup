@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed.eco: Native seed matched to tomorrow's climate</title>
+  <meta name="description" content="Concept mock-up of Seed.eco, a marketplace for native seed ranked by how well its origin climate matches your planting site's future climate.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner">Concept mock-up: example listings only.</div>
+
+  <header class="nav">
+    <a class="logo" href="#">Seed<span>.eco</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#demo">Try the map</a>
+      <a href="#sellers">For sellers</a>
+      <a href="#science">The science</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Native seed,<br>matched to tomorrow's climate.</h1>
+      <p>Plants are adapted to the climate where their seed was collected. But the climate at your site is changing. Seed.eco ranks native seed by how well its origin climate matches your planting site's <em>future</em> climate.</p>
+      <div class="cta">
+        <a class="btn primary" href="#demo">Find seed for my site</a>
+        <a class="btn" href="#sellers">Sell my seed</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2>Two ways to match</h2>
+    <div class="cards two">
+      <div class="card">
+        <div class="tag">For buyers, restoration projects &amp; landowners</div>
+        <h3>Planting site → seed sources</h3>
+        <p>Drop a pin or draw your site and pick a species. We find seed lots collected where <strong>today's</strong> climate looks like your site's climate in <strong>2041–2070</strong> (trees) or <strong>2011–2040</strong> (shrubs and herbs).</p>
+      </div>
+      <div class="card">
+        <div class="tag">For seed collectors &amp; nurseries</div>
+        <h3>Seed source → planting areas</h3>
+        <p>Enter where your seed was collected. We show where it should be planted: places whose <strong>future</strong> climate matches your seed's <strong>origin</strong> climate. That's where your buyers are.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><strong>Pick a place.</strong> Click the map or draw your planting area.</li>
+      <li><strong>Pick a species.</strong> Only areas where the species actually grows are searched.</li>
+      <li><strong>Set your tolerance.</strong> Slide from conservative to liberal and watch matches update instantly.</li>
+    </ol>
+  </section>
+
+  <section id="demo" class="section demo">
+    <h2>Try the map</h2>
+    <p class="note"><strong>Demo:</strong> this mock-up ranks example listings by <em>geographic distance</em> as a stand-in. The real tool will use climate distance across 9 climate variables and future scenarios.</p>
+    <div class="demo-grid">
+      <div class="controls">
+        <label>Species
+          <select id="species"><option value="">All species</option></select>
+        </label>
+        <label><span>Search distance: <output id="radiusOut">300</output> km</span>
+          <input id="radius" type="range" min="50" max="1000" step="25" value="300">
+        </label>
+        <label>Scenario
+          <select disabled><option>SSP2-4.5 (moderate), coming soon</option></select>
+        </label>
+        <p class="hint" id="hint">Click the map to set your planting site.</p>
+        <div id="results" class="results"></div>
+      </div>
+      <div id="map" class="map" role="application" aria-label="Map: click to set a planting site"></div>
+    </div>
+  </section>
+
+  <section id="sellers" class="section">
+    <h2>For seed collectors &amp; nurseries</h2>
+    <div class="cards three">
+      <div class="card"><h3>List with provenance</h3><p>Record where and at what elevation your seed was collected. Seed.eco looks up its climate automatically.</p></div>
+      <div class="card"><h3>Reach the right buyers</h3><p>Your lot appears for the buyers whose future climate fits your seed's origin.</p></div>
+      <div class="card"><h3>Grow the restoration supply</h3><p>Help land managers find locally adapted, climate-ready native seed, and plan your collections around future demand.</p></div>
+    </div>
+  </section>
+
+  <section id="science" class="section science">
+    <h2>The science</h2>
+    <p>Matching follows the method of <strong>Zone Matcher</strong> (Shalev et al., <em>Ecosphere</em> 2026, doi:10.1002/ecs2.70570). It uses a climate distance over nine normalized variables, scaled by a transfer limit. Climate data come from <strong>ClimateNA</strong> (Wang et al. 2016) via the open-source <strong>climr</strong> package. Nationwide transfer limits are in development, and results outside the Pacific Northwest will be labeled provisional until they're calibrated.</p>
+  </section>
+
+  <footer class="footer">
+    <p>Seed.eco is a concept mock-up. Listings, prices and sellers are examples. Species and localities are real.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

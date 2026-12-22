@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+# Local project notes (not published)
+CLAUDE.md
+STATUS.md
+ROADMAP.md
+docs/
